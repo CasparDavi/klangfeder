@@ -448,7 +448,11 @@ const S = {
    grammatischer Reim, Redewendungen (nur Deutsch; Rhyme Genie/MasterWriter nur Englisch), Klang und Singbarkeit der Flusskontrolle,
    Durchsicht; „KI-Protokoll“ statt „Wortlaut einsehbar“; letzte Zeile „Beat mit Musik“, weil die KlangFeder jetzt im Tempo klopft.
    Nachgeprüft: RhymeBook liest mit KI-Stimme vor (nur natürlich) → Markier-Apps 1; Tembrica unterscheidet nur m/w/d-Reime → grammatischer
-   Reim 0. Stimme eichen bewusst nicht aufgenommen (Caspar_D: „nicht erwähnenswert“). */
+   Reim 0. Stimme eichen bewusst nicht aufgenommen (Caspar_D: „nicht erwähnenswert“).
+   16.12.2026 (Caspar_D: „hast du die feature table aktualisiert“ – „Ja, nachprüfen“): fünf Zeilen – Wiederholung, Textalignierung,
+   Suno-Anbindung, Liedprojekte, KI-Schnittstelle (MCP); Belege in _privat/recherche/2026-11-18_mitbewerber-features/7-nachtrag-2026-12-16.md.
+   Nicht gefunden steht als 0. Liedprojekte bei Markier-Apps 1 statt 2: Songcraft hält Sprachmemos und Versionen am Lied, aber kein
+   KI-Gespräch. KI-Generatoren: Suno hat seit 28.10.2026 einen eigenen MCP-Server (2), Suno-Anbindung 1 (Suno selbst, kein Fremdwerkzeug). */
 S.vergleich = {
  augenbraue:{en:'Compared',de:'Im Vergleich',ru:'В сравнении'},
  h:{en:'Built from the craft of verse.',de:'Gebaut aus der Verslehre.',ru:'Построено на стиховедении.'},
@@ -477,6 +481,7 @@ S.vergleich = {
   {t:{"de": "Wie oft ein Reimpaar in Liedern und Gedichten steht", "en": "How often a rhyme pair occurs in songs and poems", "ru": "Как часто пара рифм встречается в песнях и стихах"},w:[2, 1, 0, 1, 0, 0]},
   {t:{"de": "Binnen-, Mehrsilben- und Schlagreime im Text", "en": "Internal, multisyllabic and adjacent rhymes in the text", "ru": "Внутренние, составные и соседние рифмы в тексте"},w:[2, 0, 2, 0, 1, 0]},
   {t:{"de": "Alliteration, Assonanz, Stammreim, Zeileneinstieg", "en": "Alliteration, assonance, root rhyme, line openings", "ru": "Аллитерация, ассонанс, корневая рифма, начало строки"},w:[2, 1, 1, 1, 0, 1]},
+  {t:{"de": "Wiederholung: wiederkehrende Zeilen und Zeilenanfänge markiert", "en": "Repetition: recurring lines and line openings marked", "ru": "Повтор: повторяющиеся строки и начала строк отмечены"},w:[2, 0, 0, 0, 0, 0]},
   {t:{"de": "Grammatischer Reim: reimt nur die Endung (любил / ходил)", "en": "Grammatical rhyme: only the ending rhymes (любил / ходил)", "ru": "Грамматическая рифма: рифмуется только окончание (любил / ходил)"},w:[2,  0,  0,  0,  0,  0]},
   {g:{"de": "Finden", "en": "Find", "ru": "Найти"}},
   {t:{"de": "Ersatzwörter im selben Silbenmaß", "en": "Replacement words in the same syllable pattern", "ru": "Замены с тем же слоговым рисунком"},w:[2, 1, 1, 1, 1, 0]},
@@ -489,10 +494,12 @@ S.vergleich = {
   {t:{"de": "Lied- und Gedichtformen als Gerüst, mit Soll und Ist", "en": "Song and poem forms as a frame, with plan and result", "ru": "Формы песен и стихов как каркас, с планом и результатом"},w:[2, 0, 0, 0, 1, 1]},
   {t:{"de": "frei ↔ streng: wie regelhaft der Text gebaut ist", "en": "loose ↔ strict: how regular the text is", "ru": "свободно ↔ строго: насколько правильно построен текст"},w:[2, 0, 1, 0, 0, 1]},
   {t:{"de": "Fluss: Pausen, Drop-Zeilen, Zeilensprung", "en": "Flow: pauses, drop lines, enjambment", "ru": "Поток: паузы, Drop-строки, перенос"},w:[2, 0, 0, 0, 0, 0]},
+  {t:{"de": "Textalignierung: Silben gleich gebauter Strophen untereinander – was fehlt, was zu viel ist", "en": "Text alignment: syllables of matching verses lined up – what is missing, what is extra", "ru": "Выравнивание текста: слоги одинаковых строф друг под другом – чего не хватает, что лишнее"},w:[2, 0, 1, 0, 1, 1]},
   {t:{"de": "Klang je Silbe bis ganzes Lied: hell · dunkel, hart · weich, Zischlaute", "en": "Sound from syllable to whole song: bright · dark, hard · soft, hissing", "ru": "Звучание от слога до всей песни: светлые · тёмные, твёрдые · мягкие, шипящие"},w:[2,  0,  0,  0,  0,  0]},
   {t:{"de": "Singbarkeit: Atem am Stück, Phonemstau, Vokal an Vokal, Schlusston", "en": "Singability: breath per phrase, sound crowding, vowel meets vowel, final note", "ru": "Певучесть: дыхание на фразу, скопление звуков, гласный к гласному, последний звук"},w:[2,  0,  0,  0,  0,  0]},
   {t:{"de": "Durchsicht: alles, was beim Singen hakt, auf einen Blick", "en": "Review: everything that snags when sung, at a glance", "ru": "Обзор: всё, что мешает при пении, одним взглядом"},w:[2,  0,  0,  0,  1,  0]},
   {t:{"de": "Für Suno: Zeichengrenzen, Regie, Länge", "en": "For Suno: character limits, directions, length", "ru": "Для Suno: лимиты знаков, указания, длительность"},w:[2, 0, 0, 0, 1, 0]},
+  {t:{"de": "Mit Suno verbunden: bestellen, fortsetzen, Fassungen mit Sternen und Daumen vergleichen, Tempo und Tonart", "en": "Connected to Suno: order, extend, compare versions with stars and thumbs, tempo and key", "ru": "Связь с Suno: заказать, продолжить, сравнить версии звёздами и оценками, темп и тональность"},w:[2, 0, 0, 0, 1, 0]},
   {g:{"de": "Unter der Haube", "en": "Under the hood", "ru": "Под капотом"}},
   {t:{"de": "Eigene Klangeichung: ein Hörquiz stimmt die Reime auf dein Ohr", "en": "Your own calibration: a listening quiz tunes rhymes to your ear", "ru": "Собственная настройка: тест на слух подстраивает рифмы под ваше ухо"},w:[2, 0, 0, 0, 0, 0]},
   {t:{"de": "Zeigt, wie sie urteilt: Lautmatrix, Lautbaum, Reimausrichtung", "en": "Shows how it judges: sound matrix, sound tree, rhyme alignment", "ru": "Показывает, как она судит: матрица и дерево звуков, выравнивание рифм"},w:[2, 0, 0, 0, 0, 1]},
@@ -502,6 +509,8 @@ S.vergleich = {
   {t:{"de": "KI-Protokoll: jeder Auftrag im Wortlaut, in Bausteine gegliedert, je Lied aufbewahrt", "en": "AI log: every request word for word, in building blocks, kept per song", "ru": "Журнал ИИ: каждый запрос дословно, разбит на блоки, хранится для каждой песни"},w:[2, 0, 0, 0, 0, 0]},
   {t:{"de": "Jede KI: Abo, API-Schlüssel, auf dem Mac oder ohne Konto über jeden Chat-Bot", "en": "Any AI: subscription, API key, on the Mac or with no account via any chat bot", "ru": "Любой ИИ: подписка, API-ключ, на Mac или без аккаунта через любой чат-бот"},w:[2, 0, 0, 0, 0, 0]},
   {t:{"de": "Auftrag vor dem Senden ändern, Eigenes anhängen", "en": "Edit the request before sending, attach your own", "ru": "Изменить запрос перед отправкой, добавить своё"},w:[2, 0, 0, 0, 0, 0]},
+  {t:{"de": "Ein Lied, eine Datei: Fassungen, Aufnahmen und KI-Gespräch beisammen", "en": "One song, one file: versions, recordings and AI conversation together", "ru": "Одна песня — один файл: версии, записи и разговор с ИИ вместе"},w:[2, 0, 1, 0, 1, 0]},
+  {t:{"de": "KI-Schnittstelle (MCP): eine KI nutzt die Messwerkzeuge selbst", "en": "AI interface (MCP): an AI uses the measuring tools itself", "ru": "Интерфейс для ИИ (MCP): ИИ сам пользуется измерительными инструментами"},w:[2, 1, 1, 1, 2, 1]},
   {t:{"de": "Auf deinem Rechner, ohne Konto, kostenlos", "en": "On your computer, no account, free", "ru": "На вашем компьютере, без учётной записи, бесплатно"},w:[2, 1, 1, 1, 0, 1]},
   {t:{"de": "Beat mit Musik, Akkorde, Handy-App", "en": "Beat with music, chords, phone app", "ru": "Бит с музыкой, аккорды, приложение для телефона"},w:[0, 1, 2, 1, 1, 1],ehrlich:true}],
  zeichen:{en:['no','partly or only some','yes'],de:['nein','teilweise oder nur bei einigen','ja'],ru:['нет','частично или только у некоторых','да']},
