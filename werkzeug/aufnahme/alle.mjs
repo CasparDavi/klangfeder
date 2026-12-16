@@ -50,6 +50,7 @@ const TEXT = { de: process.env.TEXT_DE, en: process.env.TEXT_EN, ru: process.env
 //   водой  1+7 Synonyme · 13 Antonyme
 // Jörgs erste Wahl „Nebel" geht nicht: im deutschen Lied steht es nur als „Nebelstreif", und darauf geht die
 // Werkbank als ganzes Wort auf – Zusammensetzungen liefern nichts.
+const SUNO_LIED = { de: 'c8ecf0fb-3fea-419b-bdc2-d2d169dec52c', en: '6bd3a724-b24c-464d-9e5b-67f2de6888f1', ru: 'de06546c-5776-4adc-9832-03977ef48103' };
 const WORT = { de: 'Not', en: 'sight', ru: 'водой' };
 // Derbe Wörter (nur für die Unschärfe in den Bildern der Feature-Seite – die App zeigt sie ungefiltert): Wortstämme
 const DERB = '/(fick|fotz|wichs|nutte|hure|scheiß|scheiss|fuck|cunt|shit|bitch|whore|motherf|nigg|пизд|хуй|хуе|хуя|хуё|ебл|ебал|ебат|ебан|ёбан|бляд|блят|мудак|муди|залуп|сучк|сука|суки|шлюх|жоп)/';
@@ -526,12 +527,19 @@ const BILDER = [
   { name: 'textalignierung', zeigt: 'Textalignierung: die Silben jeder Strophe untereinander, gestrichelt wo eine fehlt, umrandet wo eine zu viel ist',
     vor: [schritte.text, schritte.ketten([]), async K => K.ev(`KD.zu = true; kdMerken(); kdSetzen(false); rasterSchalten(true); await new Promise(r => setTimeout(r, 2000)); return 'Raster ' + RASTER.an`)], clip: ['#blatt'] },
   { name: 'textalignierung-aus', zeigt: '(kein Bild – Textalignierung aus)', vor: [async K => K.ev(`rasterSchalten(false); return 'aus'`)], nurSchritt: true },
+  // Je Sprache ein eigenes öffentliches Lied mit langer Versionsgeschichte (Jörg, 16.12.2026: „nur den suno teil mit diesen
+  // liedern machen, weil es dort in den listen eine versionsgeschichte gibt“): Deutsch „Erlkönig“, Englisch „Host“ (alle
+  // Fassungen gleichen Titels), Russisch „Balalaikas / Балалайки“ aus Slavic Tales (Workspace mit rund 190 Fassungen).
   // Suno braucht eine angemeldete Ablage (sunoAngemeldet) und den Zugang im Schlüsselbund: läuft darum nur am iMac
   { name: 'sunohistorie', zeigt: 'Lasche Suno: Songhistorie des Workspace mit Bild, Dauer, Herkunft, Sternen und Daumen',
-    vor: [schritte.werkbank(), async K => K.ev(`await sunoLiedLaden('${'c8ecf0fb-3fea-419b-bdc2-d2d169dec52c'}'); await new Promise(r => setTimeout(r, 1500)); document.querySelector('#wbLaschen [data-wbm="suno"]').click();
-      for (let i = 0; i < 90 && !(SEA.titel && SEA.titel.length > 5); i++) await new Promise(r => setTimeout(r, 1000)); await new Promise(r => setTimeout(r, 3000)); return 'Titel: ' + (SEA.titel || []).length`)] },
+    vor: [schritte.werkbank(), async K => K.ev(`await sunoLiedLaden('${SUNO_LIED[SPR]}'); await new Promise(r => setTimeout(r, 1500)); document.querySelector('#wbLaschen [data-wbm="suno"]').click();
+      for (let i = 0; i < 90 && !(SEA.titel && SEA.titel.length > 5); i++) await new Promise(r => setTimeout(r, 1000)); await new Promise(r => setTimeout(r, 3000));
+      for (let i = 0; i < 30 && [...document.querySelectorAll('#werkbank img')].some(b => !b.complete); i++) await new Promise(r => setTimeout(r, 500));
+      return 'Titel: ' + (SEA.titel || []).length + ', Bilder offen: ' + [...document.querySelectorAll('#werkbank img')].filter(b => !b.complete).length`)] },
   { name: 'sunobestellen', zeigt: 'Lasche Suno: Auftrag mit Vorlage, Modell und Stimme als Auswahlfeld',
-    vor: [async K => K.ev(`const v = SEA.titel.find(x => x.status === 'complete'); if (v) { SE.vorlage = v.id; SE.vorlageName = v.titel || ''; SE.art = 'weiter'; SE.modus = 'weiter'; SE.ab = 60; } try { sunoEinZeigen(); } catch {} await new Promise(r => setTimeout(r, 1500)); return 'Vorlage ' + (v && v.titel)`)] },
+    vor: [async K => K.ev(`const v = SEA.titel.find(x => x.status === 'complete'); if (v) { SE.vorlage = v.id; SE.vorlageName = v.titel || ''; SE.art = 'weiter'; SE.modus = 'weiter'; SE.ab = 60; } try { sunoEinZeigen(); } catch {} await new Promise(r => setTimeout(r, 1500));
+      for (let i = 0; i < 40 && /…|\.\.\./.test(document.getElementById('seAuftrag')?.textContent || ''); i++) await new Promise(r => setTimeout(r, 500));   // „Workspaces werden bei Suno gesucht …“ abwarten
+      return 'Vorlage ' + (v && v.titel)`)] },
   // Zuletzt, weil die Seite wechselt: die Systemseite listet die nutzbaren Korpora auf diesem Rechner (Lexikon des Macs, Word,
   // LibreOffice) – je mit Haken und eingeklappter Begründung (Jörg, 16.11.2026). Der OpenThesaurus ist aufgeklappt, damit man
   // sieht, was hinter dem Pfeil steht. Orte zeigt die Liste nicht mehr; unscharf zeichnen ist darum nicht mehr nötig.

@@ -528,7 +528,7 @@ S.laden = {
       ru:'<b>Системные требования.</b> Около 1,5 ГБ свободного места для программы и словарей. Современный веб-браузер. Другие системы Linux: <a href="https://github.com/CasparDavi/klangfeder/releases/latest/download/KlangFeder-x86_64.AppImage">AppImage</a>. Без цифровой подписи: в Windows браузер Edge сначала задерживает загрузку — нажмите стрелку рядом с «Удалить» → «Сохранить»; при первом запуске Windows может спросить ещё раз, а macOS блокирует приложение, пока вы не разрешите его в разделе «Конфиденциальность и безопасность» → «Всё равно открыть». После установки колокольчик рядом с «Система» сообщает о новой версии; один клик её устанавливает.'}
 };
 
-const BV = '37';   // Bildstand: hochzählen, wenn Bilder ersetzt werden (sonst zeigt der Browser alte)
+const BV = '38';   // Bildstand: hochzählen, wenn Bilder ersetzt werden (sonst zeigt der Browser alte)
 const BILDER = {
   textalignierung: { sprachen: { de: `img/textalignierung-de.webp?v=${BV}`, en: `img/textalignierung-en.webp?v=${BV}`, ru: `img/textalignierung-ru.webp?v=${BV}` } },
   sunokonto: { sprachen: { de: `img/sunokonto-de.webp?v=${BV}`, en: `img/sunokonto-en.webp?v=${BV}`, ru: `img/sunokonto-ru.webp?v=${BV}` } },
