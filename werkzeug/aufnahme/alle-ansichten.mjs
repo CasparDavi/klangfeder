@@ -6,7 +6,7 @@ const flaeche = name => ({ clip: { sel: ['#woFlaeche'], name: `${name}-${spr}`, 
 const modus = v => `document.querySelector('#wolke .modi[data-wo="was"] button[data-v="${v}"]').click(); return WO.was`;
 export default [
   { js: `const t = document.getElementById('text'); t.value = ${JSON.stringify(text)}; t.dispatchEvent(new Event('input', { bubbles: true })); return t.value.length`, warte: 4000 },
-  { js: `WO.drawer = false; WO.ausr = 'h'; WO.bgForm = 'gerade'; WO.dpFarbe = 'abschnitt'; WO.bgWert = 40; document.querySelector('[data-lasche="wolke"]').click(); return WO.offen`, warte: 1500 },
+  { js: `WO.drawer = false; WO.ausr = 'h'; WO.bgForm = 'gerade'; WO.dpFarbe = 'abschnitt'; WO.bgWert = 40; document.querySelector('[data-ansicht="wolke"]').click(); return WO.offen`, warte: 1500 },
   { js: modus('woerter'), warte: 23000 }, flaeche('woerter'),
   { js: modus('laute'), warte: 23000 }, flaeche('laute'),
   { js: modus('vokale'), warte: 23000 }, flaeche('vokale'),

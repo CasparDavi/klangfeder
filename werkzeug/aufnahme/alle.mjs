@@ -459,14 +459,14 @@ const BILDER = [
 
   // Klangketten: alle Pillen an, das Blatt mit dem Probetext (Zeichen im Text, Pillenzeile darüber)
   { name: 'klangketten', zeigt: 'Klangketten im Blatt: Zeileneinstieg, Binnen- und Schlagreim, Mehrsilbenreim, Stammreim, Alliteration, Assonanz',
-    vor: [schritte.probe, schritte.ketten(['einstieg', 'binnen', 'multi', 'stamm', 'allit', 'asso'])], clip: ['#kettenzeile', '#blatt'] },
+    vor: [schritte.probe, schritte.ketten(['binnen', 'multi', 'stamm', 'allit', 'asso'])], clip: ['#kettenzeile', '#blatt'] },   // ohne „Wiederholung“: im Gedicht kehrt keine Zeile wieder, und ihr breiterer Wortabstand schöbe die Zeilen aus dem Feld (16.12.2026)
   // Fluss: Hebungsdiagramm vor dem Text mit Pause, Drop-Haken und Zeilensprung-Pfeil; Klangketten aus (nur Binnenreim bleibt)
   { name: 'flk-gedicht', zeigt: 'Flusskontrolle, Flickermodus: bekanntes Gedicht, hell · dunkel je Silbe (orange hell, blau dunkel)',
-    vor: [schritte.flk('gedicht')], clip: ['#editor'] },
+    vor: [schritte.ketten([]), schritte.flk('gedicht')], clip: ['#editor'] },
   { name: 'flk-zunge', zeigt: 'Flusskontrolle, Flickermodus: Zungenbrecher bei 200 BPM im Phonemstau – zu volle Schläge rot',
-    vor: [schritte.flk('zunge')], clip: ['#editor'] },
+    vor: [schritte.ketten([]), schritte.flk('zunge')], clip: ['#editor'] },
   { name: 'flk-singbar', zeigt: 'Flusskontrolle, Singbarkeit: bekanntes Gedicht in der Anzeige Schlusston – offen trägt, geschlossen ist schwer zu halten',
-    vor: [schritte.flk('singbar')], clip: ['#editor'] },
+    vor: [schritte.ketten([]), schritte.flk('singbar')], clip: ['#editor'] },
   { name: 'flk-aus', zeigt: '(kein Bild – Flickermodus aus)', vor: [async K => K.ev(`flackernAus(); return 'aus'`)], nurSchritt: true },
   { name: 'verhoerer', zeigt: 'gelbe Winkel: zwei Hörweisen an einer Wortgrenze (Seid ihr / sei dir)',
     vor: [schritte.verhoerer, schritte.ketten([])], clip: ['#blatt'] },
@@ -522,6 +522,16 @@ const BILDER = [
   { name: 'ki-ende2', zeigt: '(Zwischenschritt: KI-Bereich zu)', nurSchritt: true,
     vor: [ki.aufraeumen, async K => K.ev(`KD.zu = true; kdMerken(); kdSetzen(false); return 'KI-Bereich zu'`)] },
 
+  // ---------- neu 16.12.2026: Textalignierung und Suno (Jörg: echte Titel sind recht – das öffentliche „Erlkönig“, das die Seite ohnehin zeigt) ----------
+  { name: 'textalignierung', zeigt: 'Textalignierung: die Silben jeder Strophe untereinander, gestrichelt wo eine fehlt, umrandet wo eine zu viel ist',
+    vor: [schritte.text, schritte.ketten([]), async K => K.ev(`KD.zu = true; kdMerken(); kdSetzen(false); rasterSchalten(true); await new Promise(r => setTimeout(r, 2000)); return 'Raster ' + RASTER.an`)], clip: ['#blatt'] },
+  { name: 'textalignierung-aus', zeigt: '(kein Bild – Textalignierung aus)', vor: [async K => K.ev(`rasterSchalten(false); return 'aus'`)], nurSchritt: true },
+  // Suno braucht eine angemeldete Ablage (sunoAngemeldet) und den Zugang im Schlüsselbund: läuft darum nur am iMac
+  { name: 'sunohistorie', zeigt: 'Lasche Suno: Songhistorie des Workspace mit Bild, Dauer, Herkunft, Sternen und Daumen',
+    vor: [schritte.werkbank(), async K => K.ev(`await sunoLiedLaden('${'c8ecf0fb-3fea-419b-bdc2-d2d169dec52c'}'); await new Promise(r => setTimeout(r, 1500)); document.querySelector('#wbLaschen [data-wbm="suno"]').click();
+      for (let i = 0; i < 90 && !(SEA.titel && SEA.titel.length > 5); i++) await new Promise(r => setTimeout(r, 1000)); await new Promise(r => setTimeout(r, 3000)); return 'Titel: ' + (SEA.titel || []).length`)] },
+  { name: 'sunobestellen', zeigt: 'Lasche Suno: Auftrag mit Vorlage, Modell und Stimme als Auswahlfeld',
+    vor: [async K => K.ev(`const v = SEA.titel.find(x => x.status === 'complete'); if (v) { SE.vorlage = v.id; SE.vorlageName = v.titel || ''; SE.art = 'weiter'; SE.modus = 'weiter'; SE.ab = 60; } try { sunoEinZeigen(); } catch {} await new Promise(r => setTimeout(r, 1500)); return 'Vorlage ' + (v && v.titel)`)] },
   // Zuletzt, weil die Seite wechselt: die Systemseite listet die nutzbaren Korpora auf diesem Rechner (Lexikon des Macs, Word,
   // LibreOffice) – je mit Haken und eingeklappter Begründung (Jörg, 16.11.2026). Der OpenThesaurus ist aufgeklappt, damit man
   // sieht, was hinter dem Pfeil steht. Orte zeigt die Liste nicht mehr; unscharf zeichnen ist darum nicht mehr nötig.
@@ -536,6 +546,10 @@ const BILDER = [
     vor: [schritte.seite('/system#ki'), async K => K.ev(`let n = 0; for (const e of document.querySelectorAll('#karten .zustand')) if (/team\\/|[0-9a-f]{8}-[0-9a-f]{4}-|request_id|\\*{4}/i.test(e.textContent)) { e.style.filter = 'blur(6px)'; n++; } return 'unscharf: ' + n`)] },
   { name: 'stimmeichen', zeigt: 'Seite System: Vorlesestimme eichen',
     vor: [schritte.seite('/system')] },
+  { name: 'sunokonto', zeigt: 'Seite System: mit Suno verbinden – Kästchen „Mit Suno-Konto“ und der Zustand der Verbindung',
+    vor: [schritte.seite('/system'), async K => K.ev(`for (const e of document.querySelectorAll('pre, code, .klein, li')) if (/\\/(Users|Volumes|home)\\/|[A-Z]:\\\\/.test(e.textContent)) e.style.filter = 'blur(5px)'; return 'Pfade unscharf'`)] },
+  { name: 'mcp', zeigt: 'Seite System: die KlangFeder als Werkzeug im KI-Programm (MCP), Eintrag zum Kopieren',
+    vor: [schritte.seite('/system'), async K => K.ev(`const b = document.getElementById('mcpBox'); b.hidden = false; b.open = true; b.scrollIntoView(); await new Promise(r => setTimeout(r, 800)); for (const e of document.querySelectorAll('pre, code, .klein, li')) if (/\\/(Users|Volumes|home)\\/|[A-Z]:\\\\/.test(e.textContent)) e.style.filter = 'blur(5px)'; return 'MCP offen, Pfade unscharf'`)] },
 ];
 
 // ---------- Fensterleiste mit Namen ----------
@@ -545,7 +559,17 @@ const BILDER = [
 // so bleibt das Bild so groß wie sein Kachelfeld (FORMAT in docs/inhalt.js ändert sich nicht).
 const LEISTE = 22;                                  // Seitenpixel (bei 1136 px Inhaltsbreite)
 const NAME = 'KlangFeder';
+// Rechner ohne ImageMagick (16.12.2026, MacBook für parallele Läufe): LEISTE_SPAETER=1 lässt die Leiste weg; danach am Rechner mit
+// ImageMagick nachtragen: node werkzeug/aufnahme/alle.mjs --nachtragen=<ordner> (Schnitte und Leisten in der Reihenfolge des Laufs)
+const SPAETER = !!process.env.LEISTE_SPAETER, NACHTRAG = '.spaeter.jsonl';
+// Ausschneiden ohne ImageMagick: die ganze Aufnahme bleibt im Zielordner liegen, der Schnitt steht im Nachtrag
+function schneiden(voll, geo, ziel) {
+  if (!SPAETER) { execFileSync('magick', [voll, '-crop', geo, '+repage', ziel]); fs.unlinkSync(voll); return; }
+  const b = path.basename(voll); fs.copyFileSync(voll, path.join(path.dirname(ziel), b)); fs.unlinkSync(voll);
+  fs.appendFileSync(path.join(path.dirname(ziel), NACHTRAG), JSON.stringify({ voll: b, geo, ziel: path.basename(ziel) }) + '\n');
+}
 function leisteDavor(datei) {
+  if (SPAETER) { fs.appendFileSync(path.join(path.dirname(datei), NACHTRAG), JSON.stringify({ leiste: path.basename(datei) }) + '\n'); return; }
   const d = +(process.env.DPR || 2), b = +execFileSync('magick', ['identify', '-format', '%w', datei]).toString();
   const h = Math.round(LEISTE / S * d), r = Math.round(h * 0.17), y = Math.round(h / 2), x0 = Math.round(h * 0.62), dx = Math.round(h * 0.62);
   const leiste = datei.replace(/\.png$/, '-leiste.png');
@@ -573,6 +597,11 @@ fs.mkdirSync(ZIEL, { recursive: true });
 // Die Höhe ist je Reihe gleich, damit kein Feld halb leer bleibt (Regel: höchstens ein Viertel leer).
 const S = 1136 / 1600;
 const WB = { werkbank: 786, fenster: [1700, 1000], anker: '#werkbank' };
+{ const nur = process.argv.find(x => x.startsWith('--nachtragen=')); if (nur) { const d = nur.slice(13), f = path.join(d, NACHTRAG); if (SPAETER) { console.log('Nachtragen braucht ImageMagick (ohne LEISTE_SPAETER)'); process.exit(2); }
+  for (const z of (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(x => JSON.parse(x)) : [])) {
+    if (z.voll) { if (!fs.existsSync(path.join(d, z.voll))) continue; execFileSync('magick', [path.join(d, z.voll), '-crop', z.geo, '+repage', path.join(d, z.ziel)]); fs.rmSync(path.join(d, z.voll), { force: true }); console.log('geschnitten:', z.ziel); }
+    else { leisteDavor(path.join(d, z.leiste)); console.log('Leiste:', z.leiste); } }
+  fs.rmSync(f, { force: true }); process.exit(0); } }
 const FELD = {
   // Blatt-Bilder: Leiste schmal (185 px), Ausschnitt ab dem linken Fensterrand – so reicht das Feld genau bis zur Reimspalte
   // (das Blatt allein ist schmaler als das Feld; rechts blieb ein Viertel leer). Ohne die Kommentarzeile des russischen Beispiels.
@@ -587,7 +616,7 @@ const FELD = {
   // wie die Blatt-Bilder (Jörg 17.11.2026: um die Lichter zentriert zeigte es Anschnitte von Leiste und Werkbank):
   // ab linkem Rand, oben die Werkzeugzeile mit den Lichtern, darunter das Blatt
   gebunden:    { feld: [485, 240], fenster: [1040, 1000], leiste: 185, werkbank: 0, anker: '#gebunden', abLinks: true, dx: 185, dy: -14, ohneMarke: true, ohneKommentar: true, leisteZu: true, hervor: '#gebunden' },
-  zaehlen:     { feld: [269, 420], fenster: [1600, 1100], leiste: 400, anker: '.sunoleiste', dx: -12, dy: -13, einblick: true, ohneMarke: true, hervor: '.sunoleiste .zahl', hervorEng: true },   // Zahlen mit Rahmen (Jörg 26.11.2026)   // ab der Kopierleiste (Leere ≤ ¼, Jörg 25.11.2026)
+  zaehlen:     { feld: [269, 420], fenster: [1600, 1100], leiste: 400, anker: '#stilRegie > .feld', dx: -12, dy: -13, einblick: true, ohneMarke: true, hervor: '#stilRegie .feldkopf .zahl', hervorEng: true },   // seit 15.12.2026 Kopiersymbole hinter den Feldnamen statt einer Knopfreihe   // Zahlen mit Rahmen (Jörg 26.11.2026)   // ab der Kopierleiste (Leere ≤ ¼, Jörg 25.11.2026)
   regie:       { feld: [269, 380], fenster: [1040, 1100], leiste: 185, werkbank: 0, anker: '#blatt', dx: 14, dy: { de: 0, en: 0, ru: 52 }, ohneDiagramm: true, mitTitel: true, ohneKommentar: true, ohneMarke: true, leisteZu: true },   // nur Text und Klammern, ohne Diagramm und Reimspalte (Leere ≤ ¼)
   // neu 17.11.2026: Klangketten (quer, wie „schreiben“), Fluss (w5 neben Versmaß w7), Stammreim und Anlaut (w6, Werkbank)
   klangketten: { feld: [338, 470], fenster: [760, 1000], ohneDiagramm: true, dx: 14, leiste: 185, werkbank: 0, anker: '#kettenzeile', dy: -4, ohneMarke: true, leisteZu: true },
@@ -615,8 +644,13 @@ const FELD = {
   // Für Suno als vier Viertelkacheln (Jörg 26.11.2026, 1a); Regiezeilen rechts angeschnitten („schneide die regiezeilen rechts an“)
   durchsicht:  { feld: [269, 396], fenster: [1600, 1100], leiste: 400, anker: '#dsFeld', dx: -12, dy: -12, einblick: true },
   flusskontrolle: { feld: [365, 420], fenster: [1600, 1100], leiste: 520, anker: '#flFeld', dx: -12, dy: -12, einblick: true },   // Panel Flusskontrolle in Schritt 7 (Jörg 26.11.2026)
-  hoeren:      { feld: [365, 420], fenster: [1600, 1500], leiste: 520, anker: 'h4.glteil[data-i18n="s6.hoeren"]', dx: -12, dy: -14, einblick: true },
+  hoeren:      { feld: [365, 420], fenster: [1600, 2100], leiste: 520, anker: 'h4.glteil:has([data-i18n="s6.hoeren"])', dx: -12, dy: -250, einblick: true },
   // Systemseite schmal, damit zwei Karten nebeneinander ins Feld passen
+  textalignierung: { feld: [558, 420], fenster: [1300, 1000], ohneDiagramm: false, dx: 14, leiste: 185, werkbank: 0, anker: '#blatt', ohneMarke: true, leisteZu: true },
+  sunohistorie: { feld: [558, 420], ...WB, werkbank: 800, fenster: [1700, 1300], anker: '#seTitelFeld', dx: -8, dy: -8 },
+  sunobestellen: { feld: [558, 420], ...WB, werkbank: 800, fenster: [1700, 1300], anker: '#seAuftrag', dx: -8, dy: -8 },
+  sunokonto:   { feld: [558, 420], fenster: [800, 1500], anker: 'label:has(#mitSuno)', dx: -8, dy: -8, einblick: true },
+  mcp:         { feld: [558, 420], fenster: [1500, 1500], anker: '#mcpBox', dx: -8, dy: -8, einblick: true },
   dienste:     { feld: [558, 420], fenster: [800, 1500], anker: '#karten', dx: -8, dy: -8, einblick: true },
   stimmeichen: { feld: [365, 420], fenster: [540, 1500], anker: '#stimmEichung', dx: -8, dy: -8, einblick: true },
   eigene:      { feld: [558, 330], fenster: [800, 1000], anker: '#korpora', einblick: true },
@@ -729,9 +763,8 @@ for (const b of liste) {
     const voll = await K.bild(`${b.name}-${SPR}-voll`);
     // oben die Leistenhöhe abziehen: der Inhalt beginnt dort, wo er ohne Leiste begann, und endet entsprechend früher
     const lh = LEISTE / S;
-    execFileSync('magick', [voll, '-crop', `${Math.round(cw * DPR)}x${Math.round((ch - lh) * DPR)}+${Math.round(x * DPR)}+${Math.round(y * DPR)}`, '+repage', dateiF]);
+    schneiden(voll, `${Math.round(cw * DPR)}x${Math.round((ch - lh) * DPR)}+${Math.round(x * DPR)}+${Math.round(y * DPR)}`, dateiF);
     leisteDavor(dateiF);
-    fs.unlinkSync(voll);
     if (F.ohneDiagramm) await K.ev(`anzeigeSetzen('diagramm', true); return 1`);
     console.log(`    → ${dateiF}`);
     await fenster(K, FB, FH); await lage(K, {});
@@ -804,8 +837,7 @@ for (const b of liste) {
       if (v) { x = Math.max(0, v.x - m); y = Math.max(0, v.y - m); }
       const voll = await K.bild(`${b.name}-${SPR}-voll`);
       const d = +(process.env.DPR || 2);
-      execFileSync('magick', [voll, '-crop', `${Math.round(w * d)}x${Math.round(h * d)}+${Math.round(x * d)}+${Math.round(y * d)}`, '+repage', datei]);
-      fs.unlinkSync(voll);
+      schneiden(voll, `${Math.round(w * d)}x${Math.round(h * d)}+${Math.round(x * d)}+${Math.round(y * d)}`, datei);
     } else {
       const s = await K.sende('Page.captureScreenshot', { format: 'png', fromSurface: true,
         clip: { x, y, width: w, height: h, scale: 1 } });

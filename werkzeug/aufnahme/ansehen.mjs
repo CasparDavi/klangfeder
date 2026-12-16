@@ -10,7 +10,7 @@ const modus = v => `document.querySelector('#wolke .modi[data-wo="was"] button[d
 export default [
   { js: `const t = document.getElementById('text'); t.value = ${JSON.stringify(text)}; t.dispatchEvent(new Event('input', { bubbles: true })); return t.value.length`, warte: 4000 },
   // frische Einstellungen der Wolke: Schublade zu, waagerecht, Bögen als Kreis
-  { js: `WO.drawer = false; WO.ausr = 'h'; WO.bgForm = 'kreis'; WO.dpFarbe = 'abschnitt'; WO.bgWert = ${+(process.env.BGWERT || 40)}; document.querySelector('[data-lasche="wolke"]').click(); return WO.offen`, warte: 1500 },
+  { js: `WO.drawer = false; WO.ausr = 'h'; WO.bgForm = 'kreis'; WO.dpFarbe = 'abschnitt'; WO.bgWert = ${+(process.env.BGWERT || 40)}; document.querySelector('[data-ansicht="wolke"]').click(); return WO.offen`, warte: 1500 },
   { js: modus('woerter'), warte: 23000 },   // Abkühlen: höchstens 20 s
   flaeche('wolke'),
   { js: modus('dotplot'), warte: 4000 },
