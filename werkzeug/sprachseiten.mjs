@@ -5,6 +5,7 @@
 // <!--seite-->…<!--/seite--> und schreibt de.html/ru.html daraus. Nach jeder Änderung an Text oder Seite neu laufen lassen:
 //   node werkzeug/sprachseiten.mjs
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +70,9 @@ ${['en', 'de', 'ru'].map((x) => `<link rel="alternate" hreflang="${x}" href="${A
 ${weiter}<!--/kopf-->`;
 }
 
+/* Marke am Skript = Prüfzeichen von inhalt.js: ändern sich die Texte, holt jeder Browser sie neu. Bis 16.12.2026 stand die Marke
+   von Hand fest auf dem 22.11. – Besucher sahen nach jedem Textstand die alten Texte über die neuen gezeichnet. */
+const STAND = crypto.createHash('sha1').update(fs.readFileSync(path.join(DOCS, 'inhalt.js'))).digest('hex').slice(0, 10);
 const quelle = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
 if (!quelle.includes('<!--kopf-->') || !quelle.includes('<!--seite-->')) throw new Error('Marken <!--kopf--> / <!--seite--> fehlen in docs/index.html');
 
@@ -88,6 +92,7 @@ for (const L of ['en', 'de', 'ru']) {
     .replace(/<html lang="[a-z]+"( data-seite="[a-z]+")?>/, `<html lang="${L}" data-seite="${L}">`)
     .replace(/<!--kopf-->[\s\S]*?<!--\/kopf-->/, () => kopf(L))
     .replace(/<!--seite-->[\s\S]*?<!--\/seite-->/, () => `<!--seite-->${still}<!--/seite-->`)
+    .replace(/inhalt\.js\?s=[0-9a-z]+/, `inhalt.js?s=${STAND}`)
     .replace(/<nav class="sprache"/, L === 'en' ? '<nav class="sprache"' : `<!-- erzeugt von werkzeug/sprachseiten.mjs aus index.html – nicht von Hand ändern -->\n<nav class="sprache"`);
   fs.writeFileSync(path.join(DOCS, DATEI[L]), s);
   console.log(DATEI[L], Math.round(s.length / 1024), 'KB');
