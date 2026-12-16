@@ -532,7 +532,7 @@ S.laden = {
  knopf:{en:'Download',de:'Herunterladen',ru:'Скачать'},
  systeme:[
   {name:'Windows',typ:'Setup.exe',zeile:{en:'Windows 10 / 11 · 64-bit',de:'Windows 10 / 11 · 64 Bit',ru:'Windows 10 / 11 · 64 бит'},datei:'KlangFeder-Setup.exe',mb:26},
-  {name:'macOS',typ:'DMG',zeile:{en:'macOS 11 or newer · Intel and Apple Silicon',de:'macOS 11 oder neuer · Intel und Apple Silicon',ru:'macOS 11 или новее · Intel и Apple Silicon'},datei:'KlangFeder.dmg',mb:85},
+  {name:'macOS',typ:'DMG',zeile:{en:'macOS 11 or newer · Intel and Apple Silicon',de:'macOS 11 oder neuer · Intel und Apple Silicon',ru:'macOS 11 или новее · Intel и Apple Silicon'},datei:'KlangFeder.dmg',mb:87},
   {name:'Linux',typ:'.deb',zeile:{en:'Ubuntu, Debian, Mint · 64-bit',de:'Ubuntu, Debian, Mint · 64 Bit',ru:'Ubuntu, Debian, Mint · 64 бит'},datei:'KlangFeder-amd64.deb',mb:48}
  ],
  anf:{en:'<b>System requirements.</b> About 1.5 GB free for program and dictionaries. A current web browser. Other Linux systems: the <a href="https://github.com/CasparDavi/klangfeder/releases/latest/download/KlangFeder-x86_64.AppImage">AppImage</a>. Not signed: on Windows, Edge first holds the download back – click the arrow next to “Delete” → “Keep”; on first launch Windows may ask once more, and macOS blocks the app until you allow it under Privacy & Security → “Open Anyway”. Once installed, a bell next to “System” shows a new version; one click installs it.',
