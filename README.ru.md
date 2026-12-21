@@ -8,7 +8,7 @@
 Для стихов и песен: KlangFeder прямо во время письма показывает, как звучат ваши строки, — ударение, размер, рифма.
 И находит слова, которые подходят. Немецкий, английский и русский. Бесплатно, без учётной записи, работает на вашем собственном компьютере.
 
-**[Всё, что умеет KlangFeder → страница возможностей](https://caspardavi.github.io/klangfeder/?lang=ru)** · [Руководство (PDF, на немецком)](https://caspardavi.github.io/klangfeder/handbuch/KlangFeder-Handbuch-DE.pdf)
+**[Всё, что умеет KlangFeder → страница возможностей](https://caspardavi.github.io/klangfeder/?lang=ru)** · [Руководство (PDF)](https://caspardavi.github.io/klangfeder/handbuch/KlangFeder-Manual-RU.pdf)
 
 ## Скачать
 

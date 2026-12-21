@@ -8,7 +8,7 @@
 For poems and songs: KlangFeder shows you while you write how your lines sound – stress, metre, rhyme. And it finds
 the words that fit. German, English and Russian. Free, no account, runs on your own computer.
 
-**[See everything it can do → feature page](https://caspardavi.github.io/klangfeder/?lang=en)** · [Manual (PDF, in German)](https://caspardavi.github.io/klangfeder/handbuch/KlangFeder-Handbuch-DE.pdf)
+**[See everything it can do → feature page](https://caspardavi.github.io/klangfeder/?lang=en)** · [Manual (PDF)](https://caspardavi.github.io/klangfeder/handbuch/KlangFeder-Manual-EN.pdf)
 
 ## Download
 
