@@ -110,7 +110,7 @@ const S = {
   fahrt:['ansicht-entwurf','ansicht-blatt','ansicht-uebersetzung','ansicht-wolke'], fahrtArt:'film',
   /* Film: Aufnahme der echten Übergänge (Probeinstanz, Animationen auf ¼ verlangsamt, danach ×4 – 50 Bilder/s); film-<sprache>.mp4.
      STUFEN: ab welcher Sekunde des Films welche Ansicht steht; ENDE: so weit spult das Mausrad */
-  film:{datei:'img/ansichten-de.mp4', seite:1440/992, stufen:[0,0.67,2.93,5.19], ende:8.54},   /* ein Film für alle Sprachen: „Licht“ gibt es nur deutsch (Jörg, 20.12.2026) */
+  film:{quelle:'img/ansichten-de.mp4', seite:1440/992, stufen:[0,0.67,2.93,5.19], ende:8.54},   /* ein Film für alle Sprachen: „Licht“ gibt es nur deutsch (Jörg, 20.12.2026) */
   kacheln:[
   {id:'ansicht-entwurf',w:6,klein:{en:'Draft',de:'Entwurf',ru:'Набросок'},
    h:{en:'The plan of the song.',de:'Der Bauplan des Lieds.',ru:'План песни.'},
