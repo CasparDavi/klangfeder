@@ -8,7 +8,8 @@
 const S = {
  kopf:{
   marke:{en:'KlangFeder',de:'KlangFeder',ru:'KlangFeder'},
-  version:'1.1.1',   /* bei jedem Release mitziehen (docs/RELEASE.md, Schritt 9); steht klein hinter dem Namen, so hoch wie dessen Kleinbuchstaben */
+  version:'1.1.1',
+  handbuch:{quelle:'handbuch/KlangFeder-Handbuch-DE.pdf', text:{en:'Manual (PDF, in German)',de:'Handbuch (PDF)',ru:'Руководство (PDF, на немецком)'}},   /* das Handbuch liegt neben der Seite; bauen.sh im Handbuch-Ordner erzeugt es */   /* bei jedem Release mitziehen (docs/RELEASE.md, Schritt 9); steht klein hinter dem Namen, so hoch wie dessen Kleinbuchstaben */
   h:{en:'Verse that sounds right while you write it.',de:'Verse, die schon beim Schreiben richtig klingen.',ru:'Стихи, которые звучат верно уже при письме.'},
   p:{en:'For poems and songs: KlangFeder shows you while you write whether your lines sound right – stress, metre, rhyme. And it finds rhymes and words that fit. It speaks German, English and Russian, runs on your own computer and is free.',
      de:'Für Gedichte und Lieder: Die KlangFeder zeigt dir beim Schreiben, ob deine Zeilen klingen – Betonung, Versmaß, Reim. Und sie findet Reime und Wörter, die passen. Sie versteht Deutsch, Englisch und Russisch, läuft auf deinem Rechner und ist kostenlos.',

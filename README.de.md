@@ -8,7 +8,7 @@
 Für Gedichte und Lieder: Die KlangFeder zeigt dir beim Schreiben, wie deine Zeilen klingen – Betonung, Versmaß, Reim.
 Und sie findet die Wörter, die passen. Deutsch, Englisch und Russisch. Kostenlos, ohne Konto, läuft auf deinem eigenen Rechner.
 
-**[Alles, was sie kann → Feature-Seite](https://caspardavi.github.io/klangfeder/?lang=de)**
+**[Alles, was sie kann → Feature-Seite](https://caspardavi.github.io/klangfeder/?lang=de)** · [Handbuch (PDF)](https://caspardavi.github.io/klangfeder/handbuch/KlangFeder-Handbuch-DE.pdf)
 
 ## Herunterladen
 
