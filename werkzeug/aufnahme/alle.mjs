@@ -168,7 +168,11 @@ const schritte = {
   async text(K) {
     const t = laden();
     if (!t) return 'Beispieltext der KlangFeder';
-    return K.ev(`const e = document.getElementById('text'); e.value = ${J(t)};
+    // 1.1: die KlangFeder merkt sich die zuletzt gewählte Ansicht (Entwurf, Wortwolke …) – Bilder zeigen das Arbeitsblatt,
+    // und eine offene Genre-Karte vom Bild davor kommt weg
+    return K.ev(`document.getElementById('gnAbbrechen')?.offsetParent && document.getElementById('gnAbbrechen').click();
+      const ab = document.querySelector('#ansicht button[data-ansicht="ein"]'); if (ab && !ab.classList.contains('an')) { ab.click(); await new Promise(r => setTimeout(r, 800)); }
+      const e = document.getElementById('text'); e.value = ${J(t)};
       e.dispatchEvent(new Event('input', { bubbles: true }));
       await new Promise(r => setTimeout(r, 4000)); return e.value.length + ' Zeichen'`);
   },
@@ -352,7 +356,10 @@ const ki = {
 // ---------- die Bilder ----------
 const BILDER = [
   { name: 'titel', zeigt: 'das ganze Fenster: Aufbau links, Text in der Mitte, Reimwerkbank rechts',
-    vor: [schritte.text, schritte.abschnitt(11), schritte.werkbank()], ganz: true },   // 11 = Schritt 4 Aufbau (seit 0.10.0 zählt die Leiste anders, 3 wäre die Handlung)
+    vor: [schritte.text, schritte.abschnitt(11), schritte.werkbank(),
+      // Schritt 4 öffnet den Entwurf (1.1); der Masterchorus ist verschiebbar und kommt unter den Titel an den rechten Rand, damit er ihn nicht verdeckt (Jörg, 20.12.2026)
+      async K => K.ev(`const m = $('ewMaster'); if (m.hidden) return 'kein Masterchorus'; const r = $('entwurf').getBoundingClientRect(), t = document.querySelector('#entwurf .ew-titel').getBoundingClientRect(), g = m.getBoundingClientRect();
+        EW.mpos = { x: Math.round(r.right - g.width - 16), y: Math.round(t.bottom + 12) }; ewMasterLage(); await new Promise(r => setTimeout(r, 800)); return 'Masterchorus ' + Math.round(m.getBoundingClientRect().left)`)], ganz: true },   // 11 = Schritt 4 Aufbau (seit 0.10.0 zählt die Leiste anders, 3 wäre die Handlung)
 
   { name: 'schreiben', zeigt: 'das Textblatt beim Schreiben – Hebungen, Reimfarben, Zeilenzahlen',
     vor: [schritte.text, schritte.abschnitt(3)], clip: ['#blatt'], bis: 2 },
@@ -535,11 +542,21 @@ const BILDER = [
     vor: [schritte.werkbank(), async K => K.ev(`await sunoLiedLaden('${SUNO_LIED[SPR]}'); await new Promise(r => setTimeout(r, 1500)); document.querySelector('#wbLaschen [data-wbm="suno"]').click();
       for (let i = 0; i < 90 && !(SEA.titel && SEA.titel.length > 5); i++) await new Promise(r => setTimeout(r, 1000)); await new Promise(r => setTimeout(r, 3000));
       for (let i = 0; i < 30 && [...document.querySelectorAll('#werkbank img')].some(b => !b.complete); i++) await new Promise(r => setTimeout(r, 500));
+      // Arbeitsnotizen in Titeln („Wirt v2 - das beste“) werden danach im Bild unscharf gemacht (magick -region … -blur); im Fenster greift kein Filter (Jörg, 21.12.2026: „Notizen unscharf“)
       return 'Titel: ' + (SEA.titel || []).length + ', Bilder offen: ' + [...document.querySelectorAll('#werkbank img')].filter(b => !b.complete).length`)] },
   { name: 'sunobestellen', zeigt: 'Lasche Suno: Auftrag mit Vorlage, Modell und Stimme als Auswahlfeld',
     vor: [async K => K.ev(`const v = SEA.titel.find(x => x.status === 'complete'); if (v) { SE.vorlage = v.id; SE.vorlageName = v.titel || ''; SE.art = 'weiter'; SE.modus = 'weiter'; SE.ab = 60; } try { sunoEinZeigen(); } catch {} await new Promise(r => setTimeout(r, 1500));
-      for (let i = 0; i < 40 && /…|\.\.\./.test(document.getElementById('seAuftrag')?.textContent || ''); i++) await new Promise(r => setTimeout(r, 500));   // „Workspaces werden bei Suno gesucht …“ abwarten
+      for (let i = 0; i < 160 && /…|\.\.\./.test(document.getElementById('seAuftrag')?.textContent || ''); i++) await new Promise(r => setTimeout(r, 500));   // „Workspaces werden bei Suno gesucht …“ abwarten
       return 'Vorlage ' + (v && v.titel)`)] },
+  // Ein Lied in jeder Sprache (1.1): Cover der Vorlage, Style, Exclude und Regler über „Nutze“ von ihr übernommen – nur angezeigt, nichts bestellt
+  { name: 'sunocover', zeigt: 'Lasche Suno: Cover mit „Nutze“ – Style, Exclude und Generierungsparameter der ersten Aufnahme übernommen',
+    vor: [async K => K.ev(`const v = SEA.titel.find(x => x.status === 'complete'); if (!v) return 'keine Vorlage';
+      SE.vorlage = v.id; SE.vorlageName = v.titel || ''; SE.art = 'cover'; SE.modus = 'cover'; try { sunoEinZeigen(); } catch {}
+      document.querySelector('#seArt [data-w="cover"]')?.click(); await new Promise(r => setTimeout(r, 1200));
+      SE_NUTZ.stil = SE_NUTZ.aus = SE_NUTZ.regler = true; seNutzZeigen(); await sePromptNehmen(v.id);
+      for (let i = 0; i < 60 && seNutzLaedt; i++) await new Promise(r => setTimeout(r, 500)); await new Promise(r => setTimeout(r, 1500));
+      for (let i = 0; i < 160 && /…|\.\.\./.test(document.getElementById('seAuftrag')?.textContent || ''); i++) await new Promise(r => setTimeout(r, 500));
+      return 'Cover von ' + v.titel + ' · ' + ($('seNutzDa').textContent || '').trim().slice(0, 80)`)] },
   // Zuletzt, weil die Seite wechselt: die Systemseite listet die nutzbaren Korpora auf diesem Rechner (Lexikon des Macs, Word,
   // LibreOffice) – je mit Haken und eingeklappter Begründung (Jörg, 16.11.2026). Der OpenThesaurus ist aufgeklappt, damit man
   // sieht, was hinter dem Pfeil steht. Orte zeigt die Liste nicht mehr; unscharf zeichnen ist darum nicht mehr nötig.
@@ -657,6 +674,7 @@ const FELD = {
   textalignierung: { feld: [558, 420], fenster: [1300, 1000], ohneDiagramm: false, dx: 14, leiste: 185, werkbank: 0, anker: '#blatt', ohneMarke: true, leisteZu: true },
   sunohistorie: { feld: [558, 420], ...WB, werkbank: 800, fenster: [1700, 1300], anker: '#seTitelFeld', dx: -8, dy: -8 },
   sunobestellen: { feld: [558, 420], ...WB, werkbank: 800, fenster: [1700, 1300], anker: '#seAuftrag', dx: -8, dy: -8 },
+  sunocover: { feld: [558, 420], ...WB, werkbank: 800, fenster: [1700, 1300], anker: '#seAuftrag', dx: -8, dy: -8 },
   sunokonto:   { feld: [558, 420], fenster: [800, 1500], anker: 'label:has(#mitSuno)', dx: -8, dy: -8, einblick: true },
   mcp:         { feld: [558, 420], fenster: [1500, 1500], anker: '#mcpBox', dx: -8, dy: -8, einblick: true },
   dienste:     { feld: [558, 420], fenster: [800, 1500], anker: '#karten', dx: -8, dy: -8, einblick: true },

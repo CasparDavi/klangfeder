@@ -22,8 +22,9 @@ export async function starte({ w, h, mobile = true, touch = true, coarse = true,
   let ziel;
   for (let i = 0; i < 60 && !ziel; i++) { await warte(200); try { ziel = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === 'page'); } catch (e) {} }
   const ws = new WebSocket(ziel.webSocketDebuggerUrl); await new Promise((r) => ws.onopen = r);
-  let id = 0; const offen = new Map(); const fehler = []; const navs = [];
+  let id = 0; const offen = new Map(); const fehler = []; const navs = []; const horcher = {};   // horcher[Ereignisname] = f(params), z. B. Page.screencastFrame (ansichten-film.mjs)
   ws.onmessage = (m) => { const d = JSON.parse(m.data);
+    if (d.method && horcher[d.method]) horcher[d.method](d.params);
     if (d.id && offen.has(d.id)) { offen.get(d.id)(d); offen.delete(d.id); return; }
     if (d.method === 'Runtime.exceptionThrown') fehler.push('EXC ' + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text).slice(0, 300));
     if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') fehler.push('LOG ' + d.params.entry.text.slice(0, 200) + ' ' + (d.params.entry.url || ''));
@@ -63,5 +64,5 @@ export async function starte({ w, h, mobile = true, touch = true, coarse = true,
   const bild = async (name) => { const b = await sende('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(`${DIR}/${name}.png`, Buffer.from(b.result.data, 'base64')); return `${DIR}/${name}.png`; };
   const box = (sel) => ev(`const e=document.querySelector(${JSON.stringify(sel)}); if(!e) return null; const r=e.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2), y:Math.round(r.y+r.height/2), l:Math.round(r.left), t:Math.round(r.top), r:Math.round(r.right), b:Math.round(r.bottom), w:Math.round(r.width), h:Math.round(r.height), sichtbar: r.width>0 && getComputedStyle(e).visibility!=='hidden'}`);
   const ende = async () => { ws.close(); try { process.kill(c.pid); } catch (e) {} await warte(500); fs.rmSync(prof, { recursive: true, force: true }); };
-  return { sende, ev, tipp, wisch, zwei, maus, bild, box, fehler, navs, ende, pid: c.pid };
+  return { sende, ev, tipp, wisch, zwei, maus, bild, box, fehler, navs, ende, horcher, pid: c.pid };
 }
