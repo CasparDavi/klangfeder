@@ -120,7 +120,7 @@ own licences. KlangFeder fetches the dictionaries as a data package; sources and
 - Gutenberg Poetry Corpus (CC0)
 - Wiktionary, Russian word forms with stress, synonyms and inflection via kaikki.org (CC BY-SA 4.0)
 - Wikisource, Russian poems (public domain)
-- Rhyme pairs from about 180,000 Russian songs (Genius via Hugging Face, licence not stated) – only pairs and counts, no lyrics
+- Rhyme pairs from about 180,000 Russian songs (public dataset on Hugging Face, licence not stated) – only pairs and counts, no lyrics
 
 Derived dictionary data is under the same licence as its source (CC BY-SA). Inside the program: the transcriptions from
 Viëtor, *Deutsches Aussprachewörterbuch*, 3rd ed. 1921 – public domain, digitised for KlangFeder and released under

@@ -14,7 +14,7 @@
 # Russisch braucht für diese Bilder keinen Text: dort steht der Beispieltext der KlangFeder (Schukowski 1818) im Feld.
 # Nur die drei Bilder der Kachel „Ansehen“ brauchen je Sprache ein Volkslied mit Kehrvers (gemeinfrei):
 #   gedanken.txt                 „Die Gedanken sind frei“
-#   greensleeves.txt             „Greensleeves“ (aus dem englischen Liedkorpus, _klangfeder-bau/genius/en.ndjson.gz)
+#   greensleeves.txt             „Greensleeves“ (aus dem englischen Liedkorpus, englisches Liedkorpus, nur lokal)
 #   kalinka-lied.txt             „Калинка“
 # Klangketten, Fluss, Stammreim und Anlaut zeigen je Sprache ein gemeinfreies Gedicht (Caspar_D, 17.11.2026: „gemeinfrei reicht“):
 #   panther.txt (Rilke 1902) · raven.txt (Poe 1845, zwei Strophen) · poslushajte.txt (Majakowski 1914)

@@ -122,7 +122,7 @@ eigenen Lizenzen. Die Wörterbücher holt die KlangFeder als Datenpaket; Quellen
 - Gutenberg Poetry Corpus (CC0)
 - Wiktionary, russische Wortformen mit Betonung, Synonyme und Beugung über kaikki.org (CC BY-SA 4.0)
 - Wikisource, russische Gedichte (gemeinfrei)
-- Reimpaare aus rund 180 000 russischen Liedern (Genius über Hugging Face, Lizenz nicht angegeben) – nur Paare mit Zahl, keine Texte
+- Reimpaare aus rund 180 000 russischen Liedern (öffentlicher Datensatz auf Hugging Face, Lizenz nicht angegeben) – nur Paare mit Zahl, keine Texte
 
 Abgeleitete Wörterbuchdaten stehen unter derselben Lizenz wie ihre Quelle (CC BY-SA). Im Programm selbst: die
 Lautschrift aus Viëtor, *Deutsches Aussprachewörterbuch*, 3. Aufl. 1921 – gemeinfrei, für die KlangFeder digitalisiert
